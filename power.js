@@ -209,7 +209,7 @@
       }
       return out;
     }
-    const FONT = 'px "Yatra One","Mukta","Nirmala UI",serif';
+    const FONT = 'px "Noto Sans Devanagari","Poppins","Nirmala UI",sans-serif';
     function shapes() {
       const dpr = Math.min(devicePixelRatio || 1, 1.5);
       c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr; gl.viewport(0, 0, c.width, c.height);
@@ -244,7 +244,7 @@
     pin.addEventListener('pointermove', aim, { passive: true }); pin.addEventListener('pointerdown', aim, { passive: true });
     ['pointerleave', 'pointerup', 'pointercancel'].forEach(n => pin.addEventListener(n, e => { if (n === 'pointerleave' || e.pointerType !== 'mouse') want = 0; }));
     // Shapes are sampled from the real display font, so wait for it (briefly).
-    const font = document.fonts ? Promise.race([document.fonts.load('80px "Yatra One"', 'ॐ हर महादेव'), new Promise(r => setTimeout(r, 3000))]).catch(() => {}) : Promise.resolve();
+    const font = document.fonts ? Promise.race([document.fonts.load('700 80px "Noto Sans Devanagari"', 'ॐ हर महादेव'), new Promise(r => setTimeout(r, 3000))]).catch(() => {}) : Promise.resolve();
     font.then(() => {
       shapes(); let w = innerWidth;
       addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; shapes(); if (reduce) draw(1); } });
