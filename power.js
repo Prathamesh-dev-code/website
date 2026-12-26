@@ -47,24 +47,24 @@
         p+=q/(d+.001)*sin((d-Q.z*.55)*46.)*.014*exp(-abs(d-Q.z*.55)*11.)*exp(-Q.z*1.5);
         vec2 m=vec2(M.x*asp,M.y); p+=(m-p)*.07*exp(-dot(p-m,p-m)*7.);
         float y=p.y;
-        vec3 col=mix(vec3(.953,.89,.69),vec3(.624,.827,.8),smoothstep(0.,.08,y));
-        col=mix(col,vec3(.165,.584,.639),smoothstep(.08,.2,y));
-        col=mix(col,vec3(.043,.365,.478),smoothstep(.2,.38,y));
-        col=mix(col,vec3(.024,.2,.29),smoothstep(.38,.66,y));
-        col=mix(col,vec3(.008,.09,.135),smoothstep(.66,1.,y));
+        vec3 col=mix(vec3(.98,.90,.69),vec3(.90,.71,.35),smoothstep(0.,.08,y));
+        col=mix(col,vec3(.70,.46,.11),smoothstep(.08,.2,y));
+        col=mix(col,vec3(.43,.26,.05),smoothstep(.2,.38,y));
+        col=mix(col,vec3(.23,.13,.03),smoothstep(.38,.66,y));
+        col=mix(col,vec3(.10,.06,.02),smoothstep(.66,1.,y));
         float w=fbm(vec2(p.x*1.4+T*.04,T*.06));
         for(int i=0;i<2;i++){
           float k=float(i), base=.58+k*.17+(w-.5)*.42+.05*sin(p.x*3.+T*.25+k*2.);
           float up=y-base, curtain=smoothstep(-.015,.03,up)*exp(-max(up,0.)*(7.-k*2.));
           float rays=.35+.9*fbm(vec2(p.x*10.+w*7.+k*9.,y*.9-T*.1));
-          vec3 a=mix(vec3(.12,.86,.6),vec3(.1,.55,.78),clamp(up*5.+k*.4,0.,1.));
+          vec3 a=mix(vec3(1.,.78,.32),vec3(.92,.56,.16),clamp(up*5.+k*.4,0.,1.));
           col+=a*curtain*rays*(.42-k*.12);
         }
         vec2 g=p*62.; vec2 id=floor(g); float s=h(id);
         float star=step(.955,s)*smoothstep(.16,.0,length(fract(g)-.5-(h(id+7.)-.5)*.5));
-        col+=star*smoothstep(.42,.75,y)*(.45+.55*sin(T*(1.+s*2.)+s*90.))*vec3(.95,1.,1.);
+        col+=star*smoothstep(.42,.75,y)*(.45+.55*sin(T*(1.+s*2.)+s*90.))*vec3(1.,.94,.78);
         float mist=fbm(vec2(p.x*2.2-T*.05,y*5.+T*.02));
-        col+=vec3(.55,.8,.8)*mist*smoothstep(.42,.05,y)*.16;
+        col+=vec3(.96,.82,.52)*mist*smoothstep(.42,.05,y)*.18;
         col+=(h(gl_FragCoord.xy)-.5)/170.;
         gl_FragColor=vec4(col,1.);
       }`);

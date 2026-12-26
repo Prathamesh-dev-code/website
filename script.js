@@ -246,7 +246,7 @@
      6. ART (illustrated fallbacks) + real-photo progressive enhance
      ===================================================== */
   let gid = 0;
-  const PAL = [['#03202d', '#11748c', '#f0b94a'], ['#0a4560', '#2a95a3', '#ffe09a'], ['#063d33', '#0c7a5e', '#ffe09a'], ['#0f4c3a', '#3aa66f', '#ffe9a8'], ['#07404f', '#1f8a8c', '#f3e3b0'], ['#142f50', '#2f7fa8', '#f0b94a']];
+  const PAL = [['#1d1205', '#8c5812', '#f0b94a'], ['#3a2107', '#b8791c', '#ffe09a'], ['#4b2d0c', '#c7831e', '#ffe29e'], ['#5c380a', '#d99b38', '#ffe9a8'], ['#2d1b09', '#9e6216', '#f3e3b0'], ['#3e260b', '#b45309', '#f0b94a']];
   const rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const bg = (c, id) => `<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".7" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${id})"/>`;
   const petalsOf = (n, r, rx, ry, cy) => Array.from({ length: n }, (_, i) => `<ellipse rx="${rx}" ry="${ry}" cy="${cy}" transform="rotate(${i * 360 / n})"/>`).join('');
@@ -478,6 +478,39 @@
      ===================================================== */
   const liveBtn = $('#liveBtn'), live = $('#liveMap');
   if (liveBtn && live) liveBtn.addEventListener('click', () => { live.src = live.dataset.src; live.hidden = false; liveBtn.hidden = true; });
+
+  /* =====================================================
+     11. HERO 7-IMAGE BACKGROUND SLIDER
+     ===================================================== */
+  const hSlides = $$('#heroSlider .hero-slide'), hDots = $('#heroDots');
+  if (hSlides.length && hDots) {
+    let cur = 0, timer = 0;
+    const go = idx => {
+      cur = (idx + hSlides.length) % hSlides.length;
+      hSlides.forEach((s, i) => s.classList.toggle('on', i === cur));
+      $$('button', hDots).forEach((d, i) => {
+        d.classList.toggle('on', i === cur);
+        d.setAttribute('aria-selected', i === cur);
+      });
+    };
+    hSlides.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', 'Slide ' + (i + 1));
+      b.addEventListener('click', () => { go(i); start(); });
+      hDots.appendChild(b);
+    });
+    const start = () => {
+      clearInterval(timer);
+      if (!reduce) timer = setInterval(() => go(cur + 1), 2500);
+    };
+    const prev = $('#heroPrev'), next = $('#heroNext');
+    if (prev) prev.addEventListener('click', () => { go(cur - 1); start(); });
+    if (next) next.addEventListener('click', () => { go(cur + 1); start(); });
+    go(0);
+    start();
+  }
 
   const yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
 })();
